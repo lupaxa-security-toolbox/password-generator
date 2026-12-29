@@ -56,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
 
         analyse = analyse_password
     for password in passwords:
+        # codeql[py/clear-text-logging-sensitive-data]: the CLI prints the generated password to stdout.
         print(password)
         if analyse is not None:
             card = analyse(password).to_text()
